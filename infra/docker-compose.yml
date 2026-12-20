@@ -1,4 +1,4 @@
-# Local development stack. Services are commented out until their code exists.
+# Local development stack.
 name: mechmind
 
 services:
@@ -26,17 +26,19 @@ services:
     ports: ["9000:9000", "9001:9001"]
     volumes: [miniodata:/data]
 
-  # core-api:
-  #   build: ../services/core-api
-  #   env_file: .env
-  #   depends_on: { postgres: { condition: service_healthy } }
-  #   ports: ["8080:8080"]
+  core-api:
+    build: ../services/core-api
+    env_file: .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mechmind
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: ["8080:8080"]
 
-  # diag:
-  #   build: ../services/diag
-  #   env_file: .env
-  #   depends_on: { postgres: { condition: service_healthy } }
-  #   ports: ["8000:8000"]
+  diag:
+    build: ../services/diag
+    env_file: .env
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: ["8000:8000"]
 
   # Langfuse (self-hosted LLM tracing): follow the official docker-compose from
   # the Langfuse docs and add it here when the diag service starts calling LLMs.
