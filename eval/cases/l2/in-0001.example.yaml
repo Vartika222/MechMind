@@ -1,0 +1,13 @@
+# Illustrative format example — not a reviewed gold case.
+id: in-0001
+vehicle: {make: Maruti Suzuki, model: Swift, year: 2019, fuel: petrol}
+complaint_hi: "gaadi start hone ke baad jhatke maarti hai, check engine light aati jaati hai"
+complaint_en: "Car jerks after starting, check engine light comes and goes"
+dtcs: [P0301]
+freeze_frame: {rpm: 850, coolant_c: 78}
+hidden_fault: ignition_coil_cyl1
+test_outcomes:
+  coil_swap: {outcome: misfire_moves}
+  spark_plug_inspect: {outcome: normal}
+reviewers: []
+agreement: pending

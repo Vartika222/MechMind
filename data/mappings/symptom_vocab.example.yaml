@@ -1,0 +1,20 @@
+# Seed format. Target ~150 symptoms in v1.
+- id: engine_misfire_jerk
+  system: ignition
+  en: "Engine jerks / misfires"
+  hi: "इंजन झटके मारता है"
+  synonyms: ["jhatke", "missing", "gaadi jerk karti hai", "pickup me jhatka"]
+  icon: engine_shake
+- id: white_smoke_exhaust
+  system: cooling
+  en: "White smoke from exhaust"
+  hi: "साइलेंसर से सफ़ेद धुआँ"
+  synonyms: ["safed dhuaan", "white smoke"]
+  icon: smoke_white
+- id: brake_pedal_sinks
+  system: brakes
+  en: "Brake pedal sinks to floor"
+  hi: "ब्रेक पैडल नीचे तक चला जाता है"
+  synonyms: ["brake neeche tak", "brake nahi lag raha"]
+  icon: brake_pedal
+  safety_class: S0

@@ -1,0 +1,46 @@
+# Local development stack. Services are commented out until their code exists.
+name: mechmind
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: mechmind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mechmind_dev}
+      POSTGRES_DB: mechmind
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mechmind"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-mechmind}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-mechmind_dev}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  # core-api:
+  #   build: ../services/core-api
+  #   env_file: .env
+  #   depends_on: { postgres: { condition: service_healthy } }
+  #   ports: ["8080:8080"]
+
+  # diag:
+  #   build: ../services/diag
+  #   env_file: .env
+  #   depends_on: { postgres: { condition: service_healthy } }
+  #   ports: ["8000:8000"]
+
+  # Langfuse (self-hosted LLM tracing): follow the official docker-compose from
+  # the Langfuse docs and add it here when the diag service starts calling LLMs.
+
+volumes:
+  pgdata:
+  miniodata:

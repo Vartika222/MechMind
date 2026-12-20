@@ -1,0 +1,36 @@
+# env & secrets
+.env
+infra/.env
+*.pem
+google-services.json
+GoogleService-Info.plist
+
+# data
+data/sources/
+eval/cases/l1/
+eval/results/
+*.zip
+*.parquet
+media/
+
+# node
+node_modules/
+dist/
+.expo/
+.turbo/
+
+# python
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+
+# java
+build/
+.gradle/
+*.class
+
+# os/editor
+.DS_Store
+.idea/
+.vscode/
