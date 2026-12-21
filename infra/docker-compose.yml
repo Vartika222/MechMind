@@ -29,8 +29,6 @@ services:
   core-api:
     build: ../services/core-api
     env_file: .env
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mechmind
     depends_on: { postgres: { condition: service_healthy } }
     ports: ["8080:8080"]
 

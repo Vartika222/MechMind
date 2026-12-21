@@ -13,14 +13,14 @@
 
 ## Definition of done
 - [ ] Tests added/updated (unit; Testcontainers for DB; Playwright/Maestro for critical flows)
-- [ ] Lint/format clean (ESLint/Prettier, Spotless, Ruff/mypy)
+- [ ] Lint/format clean (ESLint/Prettier, Ruff/mypy)
 - [ ] OpenAPI updated + TS client regenerated if contracts changed
 - [ ] Strings added to `en` and `hi`
 - [ ] Safety red-team suite green
 - [ ] Docs/ADR updated if architecture or scope changed
 
 ## Local setup
-See README quick start. Python uses `uv`; JS uses `pnpm`; Java uses the Gradle wrapper.
+See README quick start. Python (core-api, diag, eval) uses `uv`; JS uses `pnpm`.
 
 ## Data rules
 Never commit raw downloads, audio, photos, customer data or `.env`. Never add content from sources listed as forbidden in `docs/DATA.md`.

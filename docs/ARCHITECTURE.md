@@ -11,11 +11,11 @@
                                 │ HTTPS (JWT)                        │ HTTPS (JWT / signed link)
                                 ▼                                    ▼
                     ┌──────────────────────────────────────────────────────────────┐
-                    │                 core-api  (Spring Boot 3, Java 21)           │
+                    │                 core-api  (FastAPI, Python 3.12)             │
                     │ tenants · users/RBAC · vehicles · jobs · sessions · estimates│
                     │ payments (Razorpay webhooks) · share links · audit log · sync│
                     └───────┬───────────────────────┬──────────────────────┬───────┘
-                            │ internal REST          │ JDBC                  │ S3 API
+                            │ internal REST          │ SQL                   │ S3 API
                             ▼                        ▼                       ▼
             ┌──────────────────────────────┐  ┌─────────────────────┐  ┌────────────────┐
             │  diag  (FastAPI, Python 3.12)│  │ PostgreSQL 16       │  │ Object storage │
@@ -40,13 +40,13 @@ prior-update job, not inline.
 
 ## 2. Services
 
-### 2.1 core-api (Spring Boot)
+### 2.1 core-api (FastAPI)
 
-Modules (packages, single deployable — a modular monolith; no microservice sprawl):
+Modules (Python packages under `app/`, single deployable — a modular monolith; no microservice sprawl, with import boundaries between modules checked in CI):
 
 | Module | Responsibility |
 |---|---|
-| `tenancy` | Garages, membership, row-level tenant scoping (`garage_id` on every row + Hibernate filter) |
+| `tenancy` | Garages, membership, row-level tenant scoping (`garage_id` on every row, enforced in one shared SQLAlchemy query helper) |
 | `auth` | Verify phone-OTP JWT (Firebase Auth), map to user + role; issue short-lived signed customer links |
 | `vehicles` | Make/model/year/fuel catalogue + garage vehicles |
 | `jobs` | Job state machine, bays |

@@ -39,7 +39,7 @@ Mechanic (Expo app)        Owner (web console)        Customer (WhatsApp link)
 ```
 apps/mobile        Expo / React Native mechanic app (Android first)
 apps/web           React: owner console, customer explainer, MechBench-IN site, Virtual Car
-services/core-api  Spring Boot: tenants, auth, jobs, estimates, payments, audit
+services/core-api  FastAPI: tenants, auth, jobs, estimates, payments, audit
 services/diag      FastAPI: diagnostic engine, retrieval, LLM, safety filters
 eval/              Evaluation harness, simulator, gold sets, CI suites
 data/              Ingestion: OBDex, NHTSA complaints/recalls/TSB summaries

@@ -1,13 +1,12 @@
-FROM eclipse-temurin:21-jdk AS build
-WORKDIR /src
-COPY gradlew settings.gradle.kts build.gradle.kts ./
-COPY gradle ./gradle
-RUN ./gradlew --no-daemon dependencies > /dev/null
-COPY src ./src
-RUN ./gradlew --no-daemon bootJar -x test
-
-FROM eclipse-temurin:21-jre
-WORKDIR /app
-COPY --from=build /src/build/libs/*.jar app.jar
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+WORKDIR /srv
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY app ./app
+COPY migrations ./migrations
+COPY alembic.ini ./
+RUN uv sync --frozen --no-dev
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+# Apply migrations, then serve.
+CMD ["sh", "-c", "uv run --no-dev alembic upgrade head && uv run --no-dev uvicorn app.main:app --host 0.0.0.0 --port 8080"]
