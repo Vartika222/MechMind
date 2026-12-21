@@ -25,10 +25,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# java
+# build output
 build/
-.gradle/
-*.class
 
 # os/editor
 .DS_Store

@@ -7,7 +7,7 @@ Adjust the role table if your team is a different size — see §6.
 
 | Role | Owns | Also helps with |
 |---|---|---|
-| **Backend lead** | core-api (Spring Boot), DB schema, auth, payments, sync, deploy | API contracts |
+| **Backend lead** | core-api (FastAPI), DB schema, auth, payments, sync, deploy | API contracts |
 | **ML / eval lead** | diag service, engine, retrieval, LLM prompts, MechBench-IN harness | KG curation |
 | **Mobile / frontend lead** | Expo app, owner console, customer page, Virtual Car UI | Design system |
 | **Product / field lead** | Garage relationships, interviews, Wizard-of-Oz tests, KG content with mechanics, metrics, demo story | QA, docs |
@@ -30,7 +30,7 @@ Everyone writes tests for their own code; everyone does at least 2 garage visits
 
 | Week | Product/field | ML/eval | Backend | Mobile/frontend |
 |---|---|---|---|---|
-| 1 | Visit 5–8 garages with interview script (FIELD_RESEARCH.md); recruit 3 pilots | Ingest OBDex → `kg.dtc`; NHTSA complaints download + profiling | Repo, CI, docker-compose, Flyway baseline, auth spike (Firebase OTP) | Design system, Figma of 6 key screens in hi/en |
+| 1 | Visit 5–8 garages with interview script (FIELD_RESEARCH.md); recruit 3 pilots | Ingest OBDex → `kg.dtc`; NHTSA complaints download + profiling | Repo, CI, docker-compose, Alembic baseline, auth spike (Firebase OTP) | Design system, Figma of 6 key screens in hi/en |
 | 2 | **Wizard-of-Oz B**: send differential cards over WhatsApp by hand, log replies | Write 30 India cases; KG schema; first 50 faults hand-curated | Tenancy + users + jobs CRUD | Expo skeleton, navigation, i18n, SQLite |
 | 3 | **Wizard-of-Oz C**: hand-built explainer pages for 10 real jobs; 2 mechanics label 30 cases → κ | Posterior engine v0 + unit tests | Diagnosis session orchestration stub to diag | Complaint + codes screens (offline) |
 
@@ -124,7 +124,7 @@ Track in GitHub Projects; label by `area/*`, `phase/*`, `type/*`.
 - "Built MechMind, an AI diagnostic copilot for Indian garages, used by N mechanics across N garages for N verified diagnoses."
 - "Designed a Bayesian diagnostic engine with information-gain test selection; cut median tests-to-diagnosis from X to Y vs an LLM baseline; ECE Z."
 - "Released MechBench-IN, a mechanic-reviewed benchmark of N Indian vehicle cases (κ = K)."
-- "Shipped offline-first Expo app, Spring Boot multi-tenant API with Razorpay UPI flow, and a WhatsApp-shareable customer estimate page."
+- "Shipped offline-first Expo app, FastAPI multi-tenant API with Razorpay UPI flow, and a WhatsApp-shareable customer estimate page."
 
 ## 8. Risks
 

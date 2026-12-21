@@ -1,7 +1,7 @@
 # MechMind — API Contracts (v1 draft)
 
-Source of truth will be the generated OpenAPI spec (`/v3/api-docs` on core-api,
-`/openapi.json` on diag). This doc is the starting draft — update the spec, not this file, once code exists.
+Source of truth will be the generated OpenAPI spec (`/openapi.json` on both core-api
+and diag). This doc is the starting draft — update the spec, not this file, once code exists.
 
 Conventions: JSON, `snake_case`, ISO-8601 UTC, money as integer paise (`amount_paise`), IDs are UUIDv7, errors as RFC 9457 problem+json, `Idempotency-Key` header on all POSTs that create money or sync ops.
 
