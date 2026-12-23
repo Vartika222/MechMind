@@ -215,7 +215,9 @@ Razorpay     ─► POST /webhooks/razorpay         (HMAC verified, idempotent) 
 
 ## 6. Security & privacy
 
-- Phone OTP via Firebase Auth → ID token → core-api verifies → internal JWT with `garage_id`, `role`
+- Phone OTP via Firebase Auth → ID token → core-api verifies → 30-minute internal JWT holding only the user id. Garage and role are looked up per request, so removing someone works at once
+- Rate limits live in Postgres (`app.rate_limit`, `app/platform/rate_limit.py`): logins per IP and per phone, requests per user. Any endpoint that costs money (LLM, speech) must also have a global daily cap
+- SMS is sent by Firebase straight from the app, so core-api cannot limit it. Those guardrails are in [FIREBASE_SETUP.md](FIREBASE_SETUP.md)
 - RBAC: mechanic (own jobs), owner (all garage data), admin (platform)
 - Customer links: 128-bit random token, stored as SHA-256, 7-day expiry, scoped to one estimate
 - Registration numbers masked at rest except last 4; no RC/VAHAN lookups (see SAFETY.md)

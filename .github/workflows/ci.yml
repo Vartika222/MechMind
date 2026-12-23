@@ -5,7 +5,19 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+  pull-requests: read # paths-filter lists the PR's files
+
 jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Scan all commits for secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose
+
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -65,6 +77,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with: { package_json_file: apps/mobile/package.json }
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
       - run: pnpm i --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm test
+
+  # Lint and types can't tell whether the native Firebase build works.
+  mobile-android:
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults: { run: { working-directory: apps/mobile } }
+    env:
+      GOOGLE_SERVICES_JSON: ./google-services.ci.json # placeholder values, no real project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: apps/mobile/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: pnpm i --frozen-lockfile && pnpm expo prebuild --platform android --no-install
+      - run: ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon
+        working-directory: apps/mobile/android

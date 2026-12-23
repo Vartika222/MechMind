@@ -12,5 +12,8 @@ uv run uvicorn app.main:app --reload --port 8080
 - `GET /v1/ping`; OpenAPI at `/openapi.json`, docs at `/docs`.
 - SQLAlchemy 2 + Alembic. Migrations in `migrations/versions/` own the `app` schema only; the version table lives in `app.alembic_version`.
 - Reads `DATABASE_URL` (plain `postgresql://` is fine, the psycopg driver is added for you).
-- `tests/test_migrations.py` runs the migrations against pgvector Postgres with Testcontainers. It is skipped when Docker isn't available and runs in CI.
-- Still to add: Firebase OTP verification (W1 spike), tenancy/users/jobs (W2).
+- Database tests use Testcontainers, or `TEST_DATABASE_URL` if set (**it gets wiped**). Without either they are skipped; CI runs them.
+- Login: `POST /v1/auth/session` swaps a Firebase ID token for our access token. Off (503) until `FIREBASE_PROJECT_ID` and `JWT_SIGNING_KEY` are set. Setup: ../../docs/FIREBASE_SETUP.md.
+- Non-public endpoints take `user: CurrentUser` (`app/auth/deps.py`), which also applies the per-user rate limit. Limits are settings in `app/config.py`.
+- To lock someone out: `UPDATE app.app_user SET disabled_at = now() WHERE phone = '+91…'`. It applies to their next request.
+- Still to add: tenancy and jobs (W2).

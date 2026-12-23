@@ -9,4 +9,6 @@ Recorded in Week 1 (TECHSTACK.md asks for this). Don't upgrade during the pilot.
 | SQLAlchemy / Alembic | see services/core-api/uv.lock | services/core-api |
 | Postgres + pgvector | pgvector/pgvector:pg16 | infra/docker-compose.yml |
 | Node | 22 | CI (web, mobile) |
-| Expo SDK | not chosen yet | apps/mobile |
+| Expo SDK / React Native | 58 / 0.88 | apps/mobile/package.json |
+| React Native Firebase | 27.2.0 | apps/mobile/package.json |
+| pnpm | 10.34.10 | apps/mobile `packageManager` |

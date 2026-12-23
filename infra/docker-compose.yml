@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: mechmind
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mechmind_dev}
       POSTGRES_DB: mechmind
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]  # this computer only: the dev password is public
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./sql/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
@@ -23,7 +23,7 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-mechmind}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-mechmind_dev}
-    ports: ["9000:9000", "9001:9001"]
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes: [miniodata:/data]
 
   core-api:

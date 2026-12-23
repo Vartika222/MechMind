@@ -58,6 +58,7 @@ docs/              Design, architecture, plan, ADRs
 | [docs/DATA.md](docs/DATA.md) | Data sources, licences, ingestion, what we must not use |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | MechBench-IN: gold sets, metrics, baselines, CI |
 | [docs/SAFETY.md](docs/SAFETY.md) | Safety tripwires, escalation, privacy (DPDP) |
+| [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md) | Phone login setup, staying free, checklist before turning on real SMS |
 | [docs/API.md](docs/API.md) | REST contracts between apps and services |
 | [docs/FIELD_RESEARCH.md](docs/FIELD_RESEARCH.md) | Garage interview script + Week 1–3 validation tests |
 | [docs/adr/](docs/adr/) | Architecture decision records |

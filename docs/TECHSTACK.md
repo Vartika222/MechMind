@@ -27,7 +27,7 @@ Kubernetes, no microservice split in v1.
 | Translation | **IndicTrans2 (distilled)** for v1.5 regional; LLM for hi/en in v1 | Open, 22 languages | — |
 | Database | **PostgreSQL 16** (Cloud SQL / Neon) | Everything relational + vectors | — |
 | Object storage | **GCS** (prod) / **MinIO** (local) | Photos, audio | S3 |
-| Auth | **Firebase Auth phone OTP** → verified in core-api (firebase-admin) | Phone-number users, free tier | MSG91 + custom OTP |
+| Auth | **Firebase Auth phone OTP** → verified in core-api (PyJWT + Google's public keys, so no service account key to leak) | Phone-number users; free with test numbers, real SMS needs billing ([setup](FIREBASE_SETUP.md)) | MSG91 + custom OTP |
 | Payments | **Razorpay** (test mode in v1): Payment Links / Orders + UPI, webhooks | Standard in India | Cashfree |
 | Messaging | **wa.me share links** in v1; WhatsApp Cloud API in v2 | Zero approval/cost to start | Twilio WhatsApp |
 | Eval | **pytest** harness + **promptfoo** for prompt regressions, custom metrics (Top-k, ECE, tests-to-dx) | Deterministic, CI-friendly | Ragas (use only its faithfulness idea) |

@@ -1,7 +1,10 @@
 # env & secrets
 .env
-infra/.env
+.env.*
+!.env.example
 *.pem
+*service-account*.json
+*firebase-adminsdk*.json
 google-services.json
 GoogleService-Info.plist
 
