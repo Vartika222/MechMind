@@ -22,14 +22,32 @@ contradicts the pricing page. Nobody has tested whether those 10 arrive. Either 
    few made-up +91 numbers starting with 6 to 9, with codes that are hard to guess (not `123456`).
    Turn the provider on and save before adding numbers. Share them inside the team only: a test number and its code are a working login.
 3. **Authentication → Settings → SMS region policy**: allow **India only**.
-4. **Project settings → Your apps → Android**: add an app with package name `com.mechmind.app`.
+4. **Project settings → Your apps → iOS**: add an app with bundle ID `com.mechmind.app`. Download
+   `GoogleService-Info.plist` into `apps/mobile/`. Git ignores it. Skip the console's other steps,
+   the build does them.
+5. In `infra/.env`, set `FIREBASE_PROJECT_ID` to the project ID and `JWT_SIGNING_KEY` to the output
+   of `openssl rand -hex 32`.
+
+For Android as well:
+
+1. **Project settings → Your apps → Android**: add an app with package name `com.mechmind.app`.
    Download `google-services.json` into `apps/mobile/`. Git ignores it.
-5. In `apps/mobile`, run `pnpm i && pnpm expo prebuild --platform android`, then
+2. In `apps/mobile`, run `pnpm i && pnpm expo prebuild --platform android`, then
    `keytool -list -v -keystore android/app/debug.keystore -alias androiddebugkey -storepass android`.
    Add the SHA-1 and SHA-256 it prints to the Android app in the console, and download
    `google-services.json` again.
-6. In `infra/.env`, set `FIREBASE_PROJECT_ID` to the project ID and `JWT_SIGNING_KEY` to the output
-   of `openssl rand -hex 32`.
+
+## iPhone without the paid Apple membership
+
+You need a Mac with [Xcode](https://developer.apple.com/xcode/system-requirements) and any Apple
+Account. The paid Apple Developer Program isn't needed yet. What
+[a free account](https://developer.apple.com/support/compare-memberships) changes:
+
+- The app stops opening 7 days after it was installed. Run `pnpm ios` again to renew it.
+- It works on your own devices only, up to 3 of them. Sending it to a garage through TestFlight or
+  the App Store needs the paid membership.
+- Firebase normally checks that a login comes from our app with a silent push, which needs a key
+  from the paid membership. Without it, Firebase opens a short reCAPTCHA page before the code is sent.
 
 ## What is secret and what isn't
 
@@ -38,7 +56,7 @@ contradicts the pricing page. Nobody has tested whether those 10 arrive. Either 
 | `JWT_SIGNING_KEY` | **Yes.** Anyone with it can log in as anyone | `infra/.env`, or the host's secret store |
 | Test numbers and codes | **Yes**, within the team | Firebase console |
 | Firebase service account key | We don't use one. **Never create one** | Nowhere |
-| `google-services.json` and its API key | [No](https://firebase.google.com/docs/projects/api-keys). Every installed app contains it, so it can't be hidden. Kept out of git anyway | `apps/mobile/`, EAS file variable |
+| `GoogleService-Info.plist`, `google-services.json` and the API keys in them | [No](https://firebase.google.com/docs/projects/api-keys). Every installed app contains them, so they can't be hidden. Kept out of git anyway | `apps/mobile/`, EAS file variables |
 | Firebase project ID | No | `infra/.env` |
 
 In Google Cloud, leave the Firebase key's *API restrictions* as Firebase set them, and never add
@@ -67,8 +85,8 @@ Firebase sends SMS directly from the app, so our server can't cap it. Once billi
 Do all of these first:
 
 - [ ] SMS region policy still allows India only
-- [ ] Turn on [App Check](https://firebase.google.com/docs/app-check) with Play Integrity in the app
-      and enforce it for Authentication, so that only our real app can ask for an SMS
+- [ ] Turn on [App Check](https://firebase.google.com/docs/app-check) with App Attest on iPhone and
+      Play Integrity on Android, and enforce it for Authentication, so that only our real app can ask for an SMS
 - [ ] Delete the test numbers
 - [ ] Remove the debug SHA fingerprints and add the release ones. Every Expo project shares the same
       debug key, so anyone can sign an app with it

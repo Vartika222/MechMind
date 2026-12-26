@@ -37,7 +37,7 @@ Mechanic (Expo app)        Owner (web console)        Customer (WhatsApp link)
 ## Repo layout
 
 ```
-apps/mobile        Expo / React Native mechanic app (Android first)
+apps/mobile        Expo / React Native mechanic app (iPhone first, then Android)
 apps/web           React: owner console, customer explainer, MechBench-IN site, Virtual Car
 services/core-api  FastAPI: tenants, auth, jobs, estimates, payments, audit
 services/diag      FastAPI: diagnostic engine, retrieval, LLM, safety filters

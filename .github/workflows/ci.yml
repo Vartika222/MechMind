@@ -104,3 +104,41 @@ jobs:
       - run: pnpm i --frozen-lockfile && pnpm expo prebuild --platform android --no-install
       - run: ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon
         working-directory: apps/mobile/android
+
+  # An unsigned simulator build: signing for a real iPhone needs somebody's Apple ID.
+  mobile-ios:
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: xcode-27 # standard runner, free for public repositories
+    timeout-minutes: 75
+    defaults: { run: { working-directory: apps/mobile } }
+    env:
+      GOOGLE_SERVICE_INFO_PLIST: ./GoogleService-Info.ci.plist # placeholder values, no real project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: apps/mobile/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
+      - run: pnpm i --frozen-lockfile && pnpm expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: apps/mobile/ios
+      - run: |
+          set -o pipefail
+          xcodebuild -workspace ios/MechMind.xcworkspace -scheme MechMind -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build
+      # Firebase stops the app at launch if it was wired up wrongly, so open it once.
+      - name: Open the app in a simulator
+        run: |
+          xcrun simctl list devices available
+          phone=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$phone" -b
+          xcrun simctl install "$phone" build/Build/Products/Release-iphonesimulator/MechMind.app
+          xcrun simctl launch "$phone" com.mechmind.app
+          sleep 30
+          xcrun simctl io "$phone" screenshot build/login.png
+          xcrun simctl spawn "$phone" launchctl list | grep com.mechmind.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-login-screen, path: apps/mobile/build/login.png, if-no-files-found: ignore }
