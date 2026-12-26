@@ -1,13 +1,9 @@
-import {
-  type ConfirmationResult,
-  getAuth,
-  signInWithPhoneNumber,
-} from '@react-native-firebase/auth';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TextInput } from 'react-native';
 
 import { loginError, type LoginError } from '../src/auth/errors';
+import { firebase } from '../src/auth/firebase';
 import { toIndianMobile } from '../src/auth/phone';
 import { currentWaitMs, recordSend } from '../src/auth/smsGuard';
 import { Button, ErrorText, Screen, styles } from '../src/ui';
@@ -36,7 +32,10 @@ export default function Login() {
   const { t } = useTranslation();
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
-  const [sent, setSent] = useState<{ to: string; confirmation: ConfirmationResult } | null>(null);
+  const [sent, setSent] = useState<{
+    to: string;
+    confirmation: Awaited<ReturnType<typeof firebase.sendCode>>;
+  } | null>(null);
   const [error, setError] = useState<LoginError | null>(null);
   const [nextSendAt, setNextSendAt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -59,7 +58,7 @@ export default function Login() {
       await work();
     } catch (e) {
       // Android can read the SMS and sign in by itself, which makes a typed code fail.
-      if (!getAuth().currentUser) setError(loginError(e));
+      if (!firebase.signedIn()) setError(loginError(e));
     } finally {
       running.current = false;
       setBusy(false);
@@ -72,7 +71,7 @@ export default function Login() {
       if ((await currentWaitMs()) > 0) return refreshWait();
       await recordSend();
       await refreshWait();
-      const confirmation = await signInWithPhoneNumber(getAuth(), to);
+      const confirmation = await firebase.sendCode(to);
       setCode('');
       setSent({ to, confirmation });
     });

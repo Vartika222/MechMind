@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+
 import type { ExpoConfig } from 'expo/config';
 import { withProjectBuildGradle } from 'expo/config-plugins';
 
@@ -16,6 +18,21 @@ ext {
   });
 }
 
+const iosFirebaseFile = process.env.GOOGLE_SERVICE_INFO_PLIST ?? './GoogleService-Info.plist';
+
+/** Expo Go has no native Firebase to read the file, so it gets these three public IDs from here. */
+function firebaseForExpoGo() {
+  if (!existsSync(iosFirebaseFile)) return undefined;
+  const plist = readFileSync(iosFirebaseFile, 'utf8');
+  const value = (key: string) =>
+    plist.match(new RegExp(`<key>${key}</key>\\s*<string>([^<]*)</string>`))?.[1];
+  return {
+    apiKey: value('API_KEY'),
+    appId: value('GOOGLE_APP_ID'),
+    projectId: value('PROJECT_ID'),
+  };
+}
+
 const config: ExpoConfig = {
   name: 'MechMind',
   slug: 'mechmind',
@@ -26,13 +43,14 @@ const config: ExpoConfig = {
   // Both Firebase files are git-ignored. On EAS, the variables are file environment variables.
   ios: {
     bundleIdentifier: 'com.mechmind.app',
-    googleServicesFile: process.env.GOOGLE_SERVICE_INFO_PLIST ?? './GoogleService-Info.plist',
+    googleServicesFile: iosFirebaseFile,
   },
   android: {
     package: 'com.mechmind.app',
     allowBackup: false, // keeps the login session out of cloud backups
     googleServicesFile: process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
   },
+  extra: { firebase: firebaseForExpoGo() },
   plugins: [
     'expo-router',
     'expo-secure-store',

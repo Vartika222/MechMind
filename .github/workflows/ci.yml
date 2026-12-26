@@ -136,9 +136,33 @@ jobs:
           xcrun simctl bootstatus "$phone" -b
           xcrun simctl install "$phone" build/Build/Products/Release-iphonesimulator/MechMind.app
           xcrun simctl launch "$phone" com.mechmind.app
-          sleep 30
-          xcrun simctl io "$phone" screenshot build/login.png
-          xcrun simctl spawn "$phone" launchctl list | grep com.mechmind.app
+          ci/expect-on-iphone.sh 'Enter your mobile number' build/login.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-login-screen, path: apps/mobile/build/login.png, if-no-files-found: ignore }
+
+  # How the team runs the app on an iPhone without Xcode.
+  mobile-expo-go:
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 30
+    defaults: { run: { working-directory: apps/mobile } }
+    env:
+      GOOGLE_SERVICE_INFO_PLIST: ./GoogleService-Info.ci.plist # placeholder values, no real project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: apps/mobile/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
+      - run: pnpm i --frozen-lockfile
+      - name: Open the app in Expo Go
+        run: |
+          phone=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$phone" -b
+          pnpm start --ios > expo.log 2>&1 &
+          ci/expect-on-iphone.sh 'Enter your mobile number' build/login.png || { cat expo.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: expo-go-login-screen, path: apps/mobile/build/login.png, if-no-files-found: ignore }

@@ -37,7 +37,16 @@ For Android as well:
    Add the SHA-1 and SHA-256 it prints to the Android app in the console, and download
    `google-services.json` again.
 
-## iPhone without the paid Apple membership
+## iPhone without Xcode
+
+Use [Expo Go](https://expo.dev/go) from the App Store, as described in `apps/mobile/README.md`. Login
+there works with the test numbers only: Firebase refuses to send an SMS to any other number, because
+Expo Go can't show its check for bots. Checked on 2026-12-26: a real number gets
+`billing-not-enabled` on Spark, test number codes work.
+
+Expo Go is for building and demos. The Bluetooth scanner and real SMS need our own build.
+
+## Our own iPhone build, without the paid Apple membership
 
 You need a Mac with [Xcode](https://developer.apple.com/xcode/system-requirements) and any Apple
 Account. The paid Apple Developer Program isn't needed yet. What

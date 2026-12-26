@@ -1,7 +1,7 @@
-import { signInWithPhoneNumber } from '@react-native-firebase/auth';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import Login from '../app/login';
+import { firebase } from '../src/auth/firebase';
 import i18n from '../src/i18n';
 
 const mockStore = new Map<string, string>();
@@ -9,13 +9,12 @@ jest.mock('expo-secure-store', () => ({
   getItemAsync: async (key: string) => mockStore.get(key) ?? null,
   setItemAsync: async (key: string, value: string) => void mockStore.set(key, value),
 }));
-jest.mock('@react-native-firebase/auth', () => ({
-  getAuth: () => ({ currentUser: null }),
-  signInWithPhoneNumber: jest.fn(),
+jest.mock('../src/auth/firebase', () => ({
+  firebase: { signedIn: () => false, sendCode: jest.fn() },
 }));
 jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }));
 
-const send = signInWithPhoneNumber as jest.Mock;
+const send = firebase.sendCode as jest.Mock;
 const confirm = jest.fn();
 
 beforeEach(async () => {
@@ -35,7 +34,7 @@ it('sends one SMS, then confirms the code', async () => {
   await enterPhone('98765 43210');
   await screen.findByText('Enter the code sent to +919876543210');
   expect(send).toHaveBeenCalledTimes(1);
-  expect(send.mock.calls[0][1]).toBe('+919876543210');
+  expect(send).toHaveBeenCalledWith('+919876543210');
 
   const resend = screen.getByText(/Send again in/);
   await fireEvent.press(resend);

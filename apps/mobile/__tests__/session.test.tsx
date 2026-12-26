@@ -3,16 +3,15 @@ import { Text } from 'react-native';
 
 import { SessionProvider, useSession } from '../src/auth/session';
 
-let mockUser: { uid: string } | null = null;
-let mockNotify: (user: { uid: string } | null) => void = () => {};
-jest.mock('@react-native-firebase/auth', () => ({
-  getAuth: () => ({ currentUser: mockUser }),
-  getIdToken: async () => 'firebase-token',
-  onAuthStateChanged: (_: unknown, listener: typeof mockNotify) => {
-    mockNotify = listener;
-    return () => {};
+let mockNotify: (signedIn: boolean) => void = () => {};
+jest.mock('../src/auth/firebase', () => ({
+  firebase: {
+    idToken: async () => 'firebase-token',
+    onChange: (listener: typeof mockNotify) => {
+      mockNotify = listener;
+      return () => {};
+    },
   },
-  signOut: jest.fn(),
 }));
 
 function Probe() {
@@ -21,11 +20,7 @@ function Probe() {
   return <Text>{`${session.status} ${detail}`.trim()}</Text>;
 }
 
-const auth = (user: typeof mockUser) =>
-  act(async () => {
-    mockUser = user;
-    mockNotify(user);
-  });
+const auth = (signedIn: boolean) => act(async () => mockNotify(signedIn));
 
 beforeEach(() => {
   process.env.EXPO_PUBLIC_API_URL = 'http://localhost:8080';
@@ -48,9 +43,9 @@ it('follows Firebase in and out', async () => {
     </SessionProvider>,
   );
   expect(screen.getByText('loading')).toBeTruthy();
-  await auth({ uid: 'a' });
+  await auth(true);
   expect(await screen.findByText('signedIn +919876543210')).toBeTruthy();
-  await auth(null);
+  await auth(false);
   expect(screen.getByText('signedOut')).toBeTruthy();
 });
 
@@ -61,6 +56,6 @@ it('is not signed in when core-api refuses the user', async () => {
       <Probe />
     </SessionProvider>,
   );
-  await auth({ uid: 'a' });
+  await auth(true);
   expect(await screen.findByText('failed')).toBeTruthy();
 });
