@@ -109,7 +109,7 @@ jobs:
   mobile-ios:
     needs: changes
     if: needs.changes.outputs.mobile == 'true'
-    runs-on: xcode-27 # standard runner, free for public repositories
+    runs-on: macos-26 # standard runner, free for public repositories
     timeout-minutes: 75
     defaults: { run: { working-directory: apps/mobile } }
     env:
@@ -145,7 +145,7 @@ jobs:
   mobile-expo-go:
     needs: changes
     if: needs.changes.outputs.mobile == 'true'
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 30
     defaults: { run: { working-directory: apps/mobile } }
     env:
