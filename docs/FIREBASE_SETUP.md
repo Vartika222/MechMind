@@ -11,13 +11,16 @@ The catch: Firebase [only sends real SMS](https://firebase.google.com/pricing) o
 plan. On Spark you log in with **test numbers**: up to 10 numbers with fixed codes, and no SMS.
 That covers building and demos. Real mechanics logging in needs [billing](#before-turning-on-real-sms).
 
+The Firebase console also shows "sent SMS daily quota of 10/day" for a project without billing, which
+contradicts the pricing page. Nobody has tested whether those 10 arrive. Either way they are free.
+
 ## Setup (about 15 minutes)
 
 1. Create a project at [console.firebase.google.com](https://console.firebase.google.com). Google
    Analytics isn't needed. Check that the plan at the bottom left says **Spark**.
 2. **Authentication → Sign-in method → Phone**: enable it. Under *Phone numbers for testing* add a
    few made-up +91 numbers starting with 6 to 9, with codes that are hard to guess (not `123456`).
-   Share them inside the team only: a test number and its code are a working login.
+   Turn the provider on and save before adding numbers. Share them inside the team only: a test number and its code are a working login.
 3. **Authentication → Settings → SMS region policy**: allow **India only**.
 4. **Project settings → Your apps → Android**: add an app with package name `com.mechmind.app`.
    Download `google-services.json` into `apps/mobile/`. Git ignores it.
@@ -67,6 +70,8 @@ Do all of these first:
 - [ ] Turn on [App Check](https://firebase.google.com/docs/app-check) with Play Integrity in the app
       and enforce it for Authentication, so that only our real app can ask for an SMS
 - [ ] Delete the test numbers
+- [ ] Remove the debug SHA fingerprints and add the release ones. Every Expo project shares the same
+      debug key, so anyone can sign an app with it
 - [ ] Budget alerts at ₹100, ₹500 and ₹1,000, to more than one person
 - [ ] Two-step verification on every Google account with access to the project
 - [ ] Decide who watches the *Usage* tab. Many SMS sent but few logins means abuse: unlink billing
