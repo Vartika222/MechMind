@@ -3,8 +3,10 @@
 from alembic import context
 from sqlalchemy import create_engine, text
 
+from app.auth import models as _auth_models  # noqa: F401  registers tables on Base
 from app.config import get_settings
 from app.db import APP_SCHEMA, Base
+from app.platform import rate_limit as _rate_limit  # noqa: F401
 
 config = context.config
 target_metadata = Base.metadata

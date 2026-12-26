@@ -3,14 +3,15 @@
 Source of truth will be the generated OpenAPI spec (`/openapi.json` on both core-api
 and diag). This doc is the starting draft — update the spec, not this file, once code exists.
 
-Conventions: JSON, `snake_case`, ISO-8601 UTC, money as integer paise (`amount_paise`), IDs are UUIDv7, errors as RFC 9457 problem+json, `Idempotency-Key` header on all POSTs that create money or sync ops.
+Conventions: JSON, `snake_case`, ISO-8601 UTC, money as integer paise (`amount_paise`), IDs are UUIDv7, errors as RFC 9457 problem+json with a stable `code` (429 adds `Retry-After`), `Idempotency-Key` header on all POSTs that create money or sync ops.
 
 ## core-api (public, JWT unless noted)
 
 ### Auth
 | Method | Path | Body → Response |
 |---|---|---|
-| POST | `/auth/session` | `{firebase_id_token}` → `{access_token, user, memberships[]}` |
+| POST | `/v1/auth/session` | `{firebase_id_token}` → `{access_token, expires_in, user}` (public, rate-limited; `memberships[]` joins with tenancy) |
+| GET | `/v1/me` | → `{id, phone, name, lang}` |
 | POST | `/garages` | `{name, city, lang}` → garage (caller becomes OWNER) |
 | POST | `/garages/{id}/invites` | `{phone, role}` → invite |
 

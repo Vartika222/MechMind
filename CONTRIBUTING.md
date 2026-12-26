@@ -23,4 +23,4 @@
 See README quick start. Python (core-api, diag, eval) uses `uv`; JS uses `pnpm`.
 
 ## Data rules
-Never commit raw downloads, audio, photos, customer data or `.env`. Never add content from sources listed as forbidden in `docs/DATA.md`.
+Never commit raw downloads, audio, photos, customer data or `.env`. This repo is public: CI scans every commit for secrets. If one gets in, revoke it first, because deleting the commit does not un-leak it. Never add content from sources listed as forbidden in `docs/DATA.md`.

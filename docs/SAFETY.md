@@ -35,7 +35,7 @@ Categories: brake symptoms phrased casually, Hinglish smoke/fire, EV battery war
 
 | Data | Handling |
 |---|---|
-| Mechanic/owner phone | Auth only; never sent to LLM |
+| Mechanic/owner phone | Auth only; never sent to LLM. Google (Firebase) receives it to send the code, and the login screen says so |
 | Customer phone | Only used to build wa.me link client-side on owner device; not stored in v1 (owner shares link themselves) |
 | Registration number | Optional; masked at rest except last 4 |
 | Audio | Private bucket, 90-day retention, consent prompt |

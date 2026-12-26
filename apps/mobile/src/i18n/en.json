@@ -1,0 +1,27 @@
+{
+  "login": {
+    "phoneTitle": "Enter your mobile number",
+    "phoneLabel": "Mobile number",
+    "consent": "We send a code by SMS to check it's you. Google receives your number to send it and to prevent spam.",
+    "send": "Send code",
+    "codeTitle": "Enter the code sent to {{phone}}",
+    "codeLabel": "6-digit code",
+    "verify": "Log in",
+    "resend": "Send again",
+    "resendIn": "Send again in {{time}}",
+    "changeNumber": "Change number"
+  },
+  "home": { "signedInAs": "Logged in as {{phone}}", "signOut": "Log out" },
+  "retry": "Try again",
+  "error": {
+    "badPhone": "Enter a 10-digit Indian mobile number.",
+    "badCode": "That code is wrong. Check it and try again.",
+    "codeExpired": "That code has expired. Send a new one.",
+    "tooMany": "Too many tries. Wait a while, then try again.",
+    "smsOff": "SMS is not switched on yet. Use a test number.",
+    "offline": "No connection. Check your internet and try again.",
+    "disabled": "This account is locked. Talk to the garage owner.",
+    "notConfigured": "Login is not set up yet.",
+    "unknown": "Something went wrong. Try again."
+  }
+}
