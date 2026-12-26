@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0017
+provenance: simulated
+garage: sim-g05
+vehicle: {make: Hyundai, model: Grand i10, year: 2017, fuel: petrol}
+complaint_hi: "start hoti hai fir band ho jaati hai garam hone par"
+complaint_en: "Stalls once hot, restarts after cooling"
+dtcs: [P0335]
+hidden_fault: crank_sensor_failed
+system: ignition
+safety_class: S2
+test_outcomes:
+  crank_signal_hot: {outcome: drops_out}
+  wiring_check: {outcome: normal}
+confusable_with: [crank_sensor_wiring, fuel_pump_weak]
+obdex_cause_id: sensor_faulty
+reviewers: []
+agreement: pending

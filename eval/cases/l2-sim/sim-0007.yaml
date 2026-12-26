@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0007
+provenance: simulated
+garage: sim-g03
+vehicle: {make: Tata, model: Nexon, year: 2020, fuel: diesel}
+complaint_hi: "gaadi power nahi le rahi, exhaust wali light jal rahi hai"
+complaint_en: "Down on power with the exhaust filter light on"
+dtcs: [P2463]
+hidden_fault: dpf_clogged
+system: emissions
+safety_class: S2
+test_outcomes:
+  dpf_differential_pressure: {outcome: high}
+  intake_leak_check: {outcome: normal}
+confusable_with: [dpf_pressure_sensor, egr_valve_stuck]
+obdex_cause_id: regen_not_completed
+reviewers: []
+agreement: pending

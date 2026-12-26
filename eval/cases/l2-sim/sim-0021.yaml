@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0021
+provenance: simulated
+garage: sim-g06
+vehicle: {make: Tata, model: Tiago, year: 2018, fuel: petrol}
+complaint_hi: "gear daalne me dikkat, clutch neeche rehta hai"
+complaint_en: "Hard to select gears and clutch pedal stays low"
+dtcs: []
+hidden_fault: clutch_slave_cylinder_leak
+system: transmission
+safety_class: S2
+test_outcomes:
+  clutch_fluid_level: {outcome: low}
+  slave_inspect: {outcome: leak_found}
+confusable_with: [clutch_plate_worn, clutch_master_cylinder]
+reviewers: []
+agreement: pending

@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0030
+provenance: simulated
+garage: sim-g08
+vehicle: {make: Maruti Suzuki, model: Eeco, year: 2020, fuel: cng}
+complaint_hi: "E20 daalne ke baad jhatke, light aa gayi"
+complaint_en: "Jerks and a light after filling E20"
+dtcs: [P0300]
+hidden_fault: injectors_deposits
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  injector_balance_test: {outcome: uneven}
+  spark_plug_inspect: {outcome: normal}
+confusable_with: [spark_plugs_worn, vacuum_leak]
+obdex_cause_id: null  # OBDex does not list this cause for this code
+reviewers: []
+agreement: pending

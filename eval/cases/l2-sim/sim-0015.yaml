@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0015
+provenance: simulated
+garage: sim-g05
+vehicle: {make: Maruti Suzuki, model: Baleno, year: 2019, fuel: petrol}
+complaint_hi: "subah start nahi hoti, tik tik awaaz aati hai"
+complaint_en: "Will not start in the morning, only clicks"
+dtcs: []
+hidden_fault: battery_weak
+system: electrical
+safety_class: S2
+test_outcomes:
+  battery_load_test: {outcome: fail}
+  charging_voltage: {outcome: normal}
+confusable_with: [starter_motor_worn, alternator_failed]
+reviewers: []
+agreement: pending

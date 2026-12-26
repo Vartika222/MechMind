@@ -1,0 +1,99 @@
+# SIMULATED garages. No garage was visited and none of these businesses exist.
+#
+# Only one number below has a public source: jobs_per_day is centred near 3. Garage
+# software vendor Autorox reports about 100,000 repair orders a month across about
+# 1,400 Indian workshops, which is about 2.7 per working day (26 days a month).
+# https://www.autocarpro.in/feature/can-a-garage-earn-more-by-showing-you-the-bill-135892
+#
+# Everything else is a guess by the AI that wrote this file. The behaviour rates
+# (reports_fix, forwards_explainer) are [pessimistic, base, optimistic].
+#   reports_fix         chance a diagnostic job ends with the mechanic saying what was wrong
+#   forwards_explainer  chance the owner sends a prepared explainer to the customer
+- id: sim-g01
+  name: Sim Garage 1
+  place: Lucknow, old city
+  bays: 2
+  mechanics: 2
+  jobs_per_day: 3
+  diagnostic_share: 0.25
+  scanner: basic code reader
+  pilot: maybe
+  reports_fix: [0.15, 0.40, 0.65]
+  forwards_explainer: [0.25, 0.50, 0.75]
+- id: sim-g02
+  name: Sim Garage 2
+  place: Pune, CNG-heavy suburb
+  bays: 3
+  mechanics: 4
+  jobs_per_day: 4
+  diagnostic_share: 0.35
+  scanner: Bluetooth ELM327 with a phone app
+  pilot: agreed
+  reports_fix: [0.25, 0.50, 0.75]
+  forwards_explainer: [0.35, 0.60, 0.85]
+- id: sim-g03
+  name: Sim Garage 3
+  place: Jaipur, highway edge
+  bays: 3
+  mechanics: 5
+  jobs_per_day: 5
+  diagnostic_share: 0.40
+  scanner: professional multi-brand tool
+  pilot: declined
+  reports_fix: [0.10, 0.30, 0.55]
+  forwards_explainer: [0.20, 0.45, 0.70]
+- id: sim-g04
+  name: Sim Garage 4
+  place: Delhi, residential lane
+  bays: 1
+  mechanics: 1
+  jobs_per_day: 2
+  diagnostic_share: 0.25
+  scanner: none
+  pilot: maybe
+  reports_fix: [0.15, 0.40, 0.70]
+  forwards_explainer: [0.15, 0.40, 0.70]
+- id: sim-g05
+  name: Sim Garage 5
+  place: Indore, main road
+  bays: 5
+  mechanics: 6
+  jobs_per_day: 6
+  diagnostic_share: 0.25
+  scanner: professional multi-brand tool
+  pilot: agreed
+  reports_fix: [0.20, 0.45, 0.70]
+  forwards_explainer: [0.40, 0.70, 0.90]
+- id: sim-g06
+  name: Sim Garage 6
+  place: Nagpur, transport area
+  bays: 3
+  mechanics: 3
+  jobs_per_day: 3
+  diagnostic_share: 0.35
+  scanner: basic code reader
+  pilot: declined
+  reports_fix: [0.05, 0.25, 0.50]
+  forwards_explainer: [0.10, 0.30, 0.55]
+- id: sim-g07
+  name: Sim Garage 7
+  place: Bengaluru, tech suburb
+  bays: 3
+  mechanics: 4
+  jobs_per_day: 3
+  diagnostic_share: 0.40
+  scanner: professional multi-brand tool
+  pilot: agreed
+  reports_fix: [0.35, 0.60, 0.85]
+  forwards_explainer: [0.40, 0.65, 0.90]
+- id: sim-g08
+  name: Sim Garage 8
+  place: Patna, market road
+  bays: 2
+  mechanics: 2
+  jobs_per_day: 2
+  diagnostic_share: 0.30
+  scanner: borrows one from a friend
+  pilot: maybe
+  reports_fix: [0.15, 0.35, 0.60]
+  forwards_explainer: [0.25, 0.50, 0.75]

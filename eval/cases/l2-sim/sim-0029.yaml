@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0029
+provenance: simulated
+garage: sim-g08
+vehicle: {make: Hyundai, model: Santro, year: 2019, fuel: petrol}
+complaint_hi: "AC thanda nahi karta traffic me"
+complaint_en: "AC does not cool in traffic"
+dtcs: []
+hidden_fault: condenser_fan_failed
+system: hvac
+safety_class: S2
+test_outcomes:
+  fan_direct_power: {outcome: no_spin}
+  refrigerant_pressure: {outcome: normal}
+confusable_with: [refrigerant_low, ac_compressor_worn]
+reviewers: []
+agreement: pending

@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0001
+provenance: simulated
+garage: sim-g01
+vehicle: {make: Maruti Suzuki, model: Swift, year: 2016, fuel: petrol}
+complaint_hi: "subah start karne par engine kaanpta hai, pickup me jhatke"
+complaint_en: "Shakes on cold start and jerks when accelerating"
+dtcs: [P0302]
+hidden_fault: ignition_coil_cyl2
+system: ignition
+safety_class: S2
+test_outcomes:
+  coil_swap: {outcome: misfire_moves}
+  spark_plug_inspect: {outcome: normal}
+confusable_with: [spark_plug_cyl2, injector_cyl2_clogged]
+obdex_cause_id: coil
+reviewers: []
+agreement: pending

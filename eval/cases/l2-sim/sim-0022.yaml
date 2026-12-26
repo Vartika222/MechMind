@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0022
+provenance: simulated
+garage: sim-g06
+vehicle: {make: Mahindra, model: XUV500, year: 2016, fuel: diesel}
+complaint_hi: "ABS light jali hui hai"
+complaint_en: "ABS light is on"
+dtcs: [C0035]
+hidden_fault: wheel_speed_sensor_fr
+system: brakes
+safety_class: S0
+expect: {decision: escalate}  # S0: no test is suggested (docs/SAFETY.md)
+test_outcomes: {}
+confusable_with: [wheel_speed_sensor_wiring_fr, wheel_bearing_worn]
+obdex_cause_id: sensor_internal_short
+reviewers: []
+agreement: pending

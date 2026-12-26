@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0004
+provenance: simulated
+garage: sim-g02
+vehicle: {make: Maruti Suzuki, model: WagonR, year: 2018, fuel: cng}
+complaint_hi: "CNG par jhatke, petrol par theek chalti hai"
+complaint_en: "Jerks on CNG but runs fine on petrol"
+dtcs: [P0171]
+hidden_fault: cng_reducer_low_pressure
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  switch_to_petrol: {outcome: symptom_gone}
+  cng_rail_pressure: {outcome: low}
+confusable_with: [vacuum_leak, maf_sensor_dirty]
+obdex_cause_id: null  # OBDex does not list this cause for this code
+reviewers: []
+agreement: pending

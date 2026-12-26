@@ -10,7 +10,7 @@ strongest evidence this project can produce.
 |---|---|---|---|
 | **L1 — NHTSA weak labels** | 2–5k complaints | `COMPDESC` → top-level system (15–25 classes) | System-level Top-k; robustness; comparison with classifier baseline |
 | **L2 — India gold cases** | 100 → 300 cases | Hidden root cause + DTCs + test outcomes, reviewed by ≥2 mechanics | Top-k, calibration, tests-to-diagnosis (via simulator), explanation faithfulness |
-| **L3 — Human study** | N mechanics × M Virtual Car cases | Simulator's hidden fault | Accuracy, tests, time: assisted vs unassisted |
+| **L3 — Human study** (optional) | N online volunteers × M Virtual Car cases | Simulator's hidden fault | Accuracy, tests, time: assisted vs unassisted |
 
 ### L1 construction
 - Stratified sample by system; drop narratives < 50 chars
@@ -37,6 +37,10 @@ notes: "Common on high-mileage K-series"
 ```
 
 Rules: authored by the team from real pilot jobs or mechanic recollection; never copied from manuals. Each case independently labelled by two mechanics → Cohen's κ reported. Disagreements adjudicated by a third or downgraded to system-level.
+
+**Simulated cases** (`eval/cases/l2-sim/*.yaml`): since 2026-12-26 there are no garage visits, so the cases we
+have are written by an AI. They use the same format plus `provenance: simulated`, never list reviewers, and are
+reported as "simulated L2". They don't count as gold, and there is no real κ for them. CI enforces the split.
 
 ## 2. Metrics
 
@@ -85,10 +89,11 @@ Leakage guard: when the simulator samples from the same `test_outcome_prob` the 
 ```
 eval/
   cases/l1/   (generated, .gitignored; script + seed committed)
-  cases/l2/   (yaml, committed)
+  cases/l2/   (yaml, committed; mechanic-reviewed only)
+  cases/l2-sim/  (yaml, committed; simulated)
   redteam/    (safety prompts + expected escalation)
   baselines/  classifier.py, plain_llm.py, rag_only.py
-  sim/        simulator.py
+  sim/        simulator.py, field.py (simulated garages), obdex_baseline.py
   metrics/    topk.py, calibration.py, faithfulness.py
   run.py      → results/{date}_{git_sha}.json
   report.py   → site data (JSON) for MechBench-IN
@@ -102,7 +107,7 @@ eval/
 
 ## 8. Publication checklist
 
-- [ ] Dataset card (sources, licences, collection, consent, κ, known biases: urban, car-heavy, US-fleet priors)
+- [ ] Dataset card (which cases are simulated, sources, licences, collection, consent, κ, known biases: urban, car-heavy, US-fleet priors)
 - [ ] Methodology page with all baselines and splits
 - [ ] Reliability diagram + failure analysis (10 worst cases, explained)
 - [ ] Reproduce script: `uv run eval/run.py --suite l2 --model X`

@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0028
+provenance: simulated
+garage: sim-g08
+vehicle: {make: Maruti Suzuki, model: Dzire, year: 2017, fuel: petrol}
+complaint_hi: "petrol zyada pee rahi hai, kaala dhuaan"
+complaint_en: "Using too much petrol with black smoke"
+dtcs: [P0172]
+hidden_fault: injector_leaking
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  fuel_pressure_hold: {outcome: drops}
+  maf_reading: {outcome: normal}
+confusable_with: [o2_sensor_upstream, maf_sensor_dirty]
+obdex_cause_id: injectors_leaking
+reviewers: []
+agreement: pending

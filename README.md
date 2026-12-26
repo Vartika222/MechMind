@@ -9,7 +9,10 @@ actually found, and turns the confirmed fix into an itemised estimate the custom
 approves and pays for over a WhatsApp link — no app install.
 
 Every confirmed fix becomes a labelled example. That data does not exist publicly
-for Indian vehicles; MechMind creates it.
+for Indian vehicles; MechMind is built to create it.
+
+> **No real garages yet.** Garage research and pilots are simulated, and labelled that way
+> ([results](research/simulated/RESULTS.md)). Whether mechanics want this is untested.
 
 > Working name. "Mech-Mind Robotics" is an unrelated company with a near-identical
 > name — check domain/trademark before any public launch.
@@ -44,6 +47,7 @@ services/diag      FastAPI: diagnostic engine, retrieval, LLM, safety filters
 eval/              Evaluation harness, simulator, gold sets, CI suites
 data/              Ingestion: OBDex, NHTSA complaints/recalls/TSB summaries
 infra/             docker-compose, env templates, deploy config
+research/simulated/ Simulated garages, interviews and results
 docs/              Design, architecture, plan, ADRs
 ```
 
@@ -75,4 +79,4 @@ cd apps/mobile && pnpm i && pnpm expo start
 
 ## Status
 
-Phase 0 — field research and data foundations. See [PLANNING.md](docs/PLANNING.md).
+Phase 0 — simulated research and data foundations. See [PLANNING.md](docs/PLANNING.md).

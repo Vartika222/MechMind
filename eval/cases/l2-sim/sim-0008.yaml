@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0008
+provenance: simulated
+garage: sim-g03
+vehicle: {make: Mahindra, model: Scorpio, year: 2017, fuel: diesel}
+complaint_hi: "chadhai pe dum nahi hai, kaala dhuaan"
+complaint_en: "No pull uphill and black smoke"
+dtcs: [P0299]
+hidden_fault: boost_hose_leak
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  boost_leak_test: {outcome: leak_found}
+  turbo_shaft_play: {outcome: normal}
+confusable_with: [turbo_actuator_stuck, turbo_worn]
+obdex_cause_id: charge_air_leak
+reviewers: []
+agreement: pending

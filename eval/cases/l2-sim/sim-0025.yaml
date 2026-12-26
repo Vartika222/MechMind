@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0025
+provenance: simulated
+garage: sim-g07
+vehicle: {make: Skoda, model: Rapid, year: 2017, fuel: petrol}
+complaint_hi: "gaadi rukti hai signal pe, idle kam"
+complaint_en: "Dies at signals with a low idle"
+dtcs: [P0506]
+hidden_fault: throttle_body_dirty
+system: idle_speed
+safety_class: S2
+test_outcomes:
+  throttle_inspect: {outcome: carbon}
+  idle_after_cleaning: {outcome: normal}
+confusable_with: [vacuum_leak, throttle_actuator_failed]
+obdex_cause_id: deposits
+reviewers: []
+agreement: pending

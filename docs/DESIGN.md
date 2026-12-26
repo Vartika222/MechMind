@@ -6,8 +6,8 @@ MechMind is a diagnostic decision-support tool for small, owner-run Indian garag
 It does **not** tell the mechanic what is broken. It helps them prove it — fastest
 test first — and then turns that proof into an estimate the customer trusts.
 
-**Target outcome (v1, ~24 weeks):** 5 garages, 15 mechanics, 300+ verified
-diagnostic sessions; a public MechBench-IN report (Top-3, calibration,
+**Target outcome (v1, ~24 weeks):** 300+ simulated diagnostic sessions across 5
+simulated garages (no real garages, decided 2026-12-26); a public MechBench-IN report (Top-3, calibration,
 tests-to-diagnosis, safety recall vs two baselines); any recruiter can complete the
 mechanic → customer flow in a browser sandbox in under 3 minutes.
 

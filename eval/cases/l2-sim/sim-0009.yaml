@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0009
+provenance: simulated
+garage: sim-g03
+vehicle: {make: Hyundai, model: Creta, year: 2016, fuel: diesel}
+complaint_hi: "idle pe kaanpti hai, kaala dhuaan aata hai"
+complaint_en: "Rough idle and black smoke"
+dtcs: [P0401]
+hidden_fault: egr_valve_stuck
+system: emissions
+safety_class: S2
+test_outcomes:
+  egr_inspect: {outcome: carbon_stuck}
+  egr_command_test: {outcome: no_change}
+confusable_with: [egr_cooler_clogged, maf_sensor_dirty]
+obdex_cause_id: valve
+reviewers: []
+agreement: pending

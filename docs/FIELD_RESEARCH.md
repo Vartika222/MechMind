@@ -1,5 +1,10 @@
 # Field Research Kit (Weeks 1–3)
 
+> **Not being run with real garages.** On 2026-12-26 the team chose to simulate all of this. See
+> [research/simulated/RESULTS.md](../research/simulated/RESULTS.md) and the Week 3 gate in [PLANNING.md](PLANNING.md).
+> The kit stays here in case a real mechanic volunteers. If so, tests B and C need to be bigger:
+> about 100 diagnostic jobs for B, because one week at 3 garages gives only about 24.
+
 The biggest risks are behavioural: will mechanics log results, will owners forward
 transparent estimates, does voice beat tapping? Answer these before heavy engineering.
 

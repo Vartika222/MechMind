@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0010
+provenance: simulated
+garage: sim-g03
+vehicle: {make: Tata, model: Harrier, year: 2021, fuel: diesel}
+complaint_hi: "DEF light aa rahi hai, gaadi kehti hai start nahi hogi"
+complaint_en: "DEF warning says the engine will not restart"
+dtcs: [P20EE]
+hidden_fault: def_quality_poor
+system: emissions
+safety_class: S2
+test_outcomes:
+  def_quality_test: {outcome: out_of_range}
+  nox_sensor_live: {outcome: normal}
+confusable_with: [nox_sensor_failed, scr_injector_clogged]
+obdex_cause_id: def_quality_or_dosing
+reviewers: []
+agreement: pending

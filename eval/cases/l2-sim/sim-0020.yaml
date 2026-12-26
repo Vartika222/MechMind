@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0020
+provenance: simulated
+garage: sim-g06
+vehicle: {make: Mahindra, model: Bolero, year: 2018, fuel: diesel}
+complaint_hi: "ek dum band ho gayi, rail pressure ka code"
+complaint_en: "Cut out suddenly with a rail pressure code"
+dtcs: [P0087]
+hidden_fault: fuel_filter_clogged
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  filter_inspect: {outcome: clogged}
+  rail_pressure_after_filter: {outcome: normal}
+confusable_with: [high_pressure_pump_worn, rail_pressure_regulator]
+obdex_cause_id: low_pressure_supply_weak
+reviewers: []
+agreement: pending

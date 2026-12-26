@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0005
+provenance: simulated
+garage: sim-g02
+vehicle: {make: Maruti Suzuki, model: Ertiga, year: 2019, fuel: cng}
+complaint_hi: "check engine light, idle upar neeche hota hai"
+complaint_en: "Check engine light and hunting idle"
+dtcs: [P0171]
+hidden_fault: vacuum_leak
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  smoke_test: {outcome: leak_found}
+  fuel_pressure: {outcome: normal}
+confusable_with: [maf_sensor_dirty, fuel_pump_weak]
+obdex_cause_id: air_leak_after_maf
+reviewers: []
+agreement: pending

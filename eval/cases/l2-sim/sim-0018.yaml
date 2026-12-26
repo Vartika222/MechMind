@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0018
+provenance: simulated
+garage: sim-g05
+vehicle: {make: Maruti Suzuki, model: Brezza, year: 2018, fuel: diesel}
+complaint_hi: "speedometer aur gear shift ajeeb, jhatka"
+complaint_en: "Erratic speedometer and jerky gear changes"
+dtcs: [P0500]
+hidden_fault: vehicle_speed_sensor_failed
+system: transmission
+safety_class: S2
+test_outcomes:
+  speed_signal_live: {outcome: drops_out}
+  wiring_check: {outcome: normal}
+confusable_with: [speed_sensor_wiring, instrument_cluster_fault]
+obdex_cause_id: sensor
+reviewers: []
+agreement: pending

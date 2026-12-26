@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0026
+provenance: simulated
+garage: sim-g07
+vehicle: {make: Ford, model: EcoSport, year: 2015, fuel: petrol}
+complaint_hi: "khadde pe khat khat awaaz aage se"
+complaint_en: "Knocking from the front over bumps"
+dtcs: []
+hidden_fault: stabiliser_link_worn
+system: suspension_steering
+safety_class: S1
+test_outcomes:
+  link_play_check: {outcome: loose}
+  ball_joint_play: {outcome: normal}
+confusable_with: [lower_arm_bush_worn, strut_mount_worn]
+reviewers: []
+agreement: pending
