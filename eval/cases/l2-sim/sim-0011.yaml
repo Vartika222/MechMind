@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0011
+provenance: simulated
+garage: sim-g04
+vehicle: {make: Honda, model: City, year: 2015, fuel: petrol}
+complaint_hi: "gaadi garam ho jaati hai traffic me, highway pe theek"
+complaint_en: "Overheats in traffic but is fine on the highway"
+dtcs: []
+hidden_fault: radiator_fan_failed
+system: cooling
+safety_class: S1
+test_outcomes:
+  fan_direct_power: {outcome: no_spin}
+  coolant_level: {outcome: normal}
+confusable_with: [fan_relay_failed, thermostat_stuck_closed]
+reviewers: []
+agreement: pending

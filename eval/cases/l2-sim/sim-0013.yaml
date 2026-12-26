@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0013
+provenance: simulated
+garage: sim-g04
+vehicle: {make: Hyundai, model: Verna, year: 2014, fuel: petrol}
+complaint_hi: "coolant baar baar kam hota hai, safed dhuaan"
+complaint_en: "Coolant keeps dropping and there is white smoke"
+dtcs: []
+hidden_fault: head_gasket_leak
+system: engine_mechanical
+safety_class: S1
+test_outcomes:
+  combustion_gas_in_coolant: {outcome: positive}
+  external_leak_check: {outcome: none}
+confusable_with: [water_pump_leak, radiator_leak]
+reviewers: []
+agreement: pending

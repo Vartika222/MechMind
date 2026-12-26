@@ -3,6 +3,11 @@
 Assumes a team of 4 for ~24 weeks at part-time student pace (~15 h/week each).
 Adjust the role table if your team is a different size — see §6.
 
+> **Changed 2026-12-26: no garage visits.** The team decided to simulate all garage research and pilots.
+> Results: [research/simulated/RESULTS.md](../research/simulated/RESULTS.md). Simulated garages test the
+> product and the process. They can't show that real mechanics want it, so that stays an open risk (§8)
+> and simulated numbers are always labelled as simulated.
+
 ## 1. Roles
 
 | Role | Owns | Also helps with |
@@ -10,34 +15,40 @@ Adjust the role table if your team is a different size — see §6.
 | **Backend lead** | core-api (FastAPI), DB schema, auth, payments, sync, deploy | API contracts |
 | **ML / eval lead** | diag service, engine, retrieval, LLM prompts, MechBench-IN harness | KG curation |
 | **Mobile / frontend lead** | Expo app, owner console, customer page, Virtual Car UI | Design system |
-| **Product / field lead** | Garage relationships, interviews, Wizard-of-Oz tests, KG content with mechanics, metrics, demo story | QA, docs |
+| **Product lead** | Simulated garages and cases, reader checks, KG content, metrics, demo story | QA, docs |
 
-Everyone writes tests for their own code; everyone does at least 2 garage visits.
+Everyone writes tests for their own code.
 
 ## 2. Phases
 
 | Phase | Weeks | Goal | Exit criterion |
 |---|---|---|---|
-| **0. Validate + foundations** | 1–3 | Prove people will use it before building it | κ measured on 30 cases; ≥3 garages agree to pilot; Wizard-of-Oz results written up |
+| **0. Validate + foundations** | 1–3 | Show the core idea works before building the rest | Simulated research written up; Week 3 gate below decided |
 | **1. Engine + benchmark v0** | 3–9 | Diagnostic core that beats a plain LLM on tests-to-diagnosis | CI eval green; baselines published internally |
 | **2. Three-role product** | 8–14 | Mechanic → owner → customer flow end to end | Full flow works in staging + Virtual Car sandbox |
-| **3. Garage pilot** | 14–20 | Real usage | ≥300 verified sessions; approval-rate + time data |
-| **4. Study + publish** | 20–24 | Evidence | Assisted vs unassisted study; public gold set + MechBench-IN write-up |
+| **3. Simulated pilot** | 14–20 | The whole system holds up under weeks of garage-like use | 300 simulated sessions through staging with no lost or duplicated jobs |
+| **4. Study + publish** | 20–24 | Evidence | Engine vs baselines on simulated cases; public case set + MechBench-IN write-up, labelled simulated |
 
 ## 3. Week-by-week
 
 ### Phase 0 — Validate + foundations (W1–3)
 
-| Week | Product/field | ML/eval | Backend | Mobile/frontend |
+| Week | Product | ML/eval | Backend | Mobile/frontend |
 |---|---|---|---|---|
-| 1 | Visit 5–8 garages with interview script (FIELD_RESEARCH.md); recruit 3 pilots | Ingest OBDex → `kg.dtc`; NHTSA complaints download + profiling | Repo, CI, docker-compose, Alembic baseline, auth spike (Firebase OTP) | Design system, Figma of 6 key screens in hi/en |
-| 2 | **Wizard-of-Oz B**: send differential cards over WhatsApp by hand, log replies | Write 30 India cases; KG schema; first 50 faults hand-curated | Tenancy + users + jobs CRUD | Expo skeleton, navigation, i18n, SQLite |
-| 3 | **Wizard-of-Oz C**: hand-built explainer pages for 10 real jobs; 2 mechanics label 30 cases → κ | Posterior engine v0 + unit tests | Diagnosis session orchestration stub to diag | Complaint + codes screens (offline) |
+| 1 | 8 simulated garages answer the interview script; 3 simulated pilots *(done)* | Ingest OBDex → `kg.dtc`; NHTSA complaints download + profiling | Repo, CI, docker-compose, Alembic baseline, auth spike (Firebase OTP) | Design system, Figma of 6 key screens in hi/en |
+| 2 | **Wizard-of-Oz B**, simulated *(done)*; turn the interview design questions into stories | 30 simulated India cases *(done)*; KG schema; first 50 faults hand-curated | Tenancy + users + jobs CRUD | Expo skeleton, navigation, i18n, SQLite |
+| 3 | **Wizard-of-Oz C** and label agreement, simulated *(done)*; one hand-built explainer page, read by 5 car owners | Posterior engine v0 + unit tests | Diagnosis session orchestration stub to diag | Complaint + codes screens (offline) |
 
-**Decision gate (end W3):** go / pivot.
-- Verification reply rate ≥ 50% → full plan.
-- < 50% but owners forward explainers → lead with estimate + explainer, mine verification from approved lines.
-- κ < 0.6 → system-level labels + adjudication for gold set.
+**Decision gate (end W3):** go / narrow / fix. The old gate used reply rates, forward rates and κ from real
+mechanics. Simulated versions of those only repeat our own guesses, so the gate now rests on things we can measure:
+
+| Check | Pass | If it fails |
+|---|---|---|
+| **Engine v0 beats a lookup.** Run it on the 26 simulated cases that aren't safety-critical, using the test outcomes | Hidden fault in the top 3 in more than 16 of 26 (OBDex's own order gets 16), with a median of ≤ 3 tests | Narrow v1 to the systems where it wins, or fix the KG first |
+| **Safety.** Red-team suite plus the 4 brake and fuel-smell cases | 100% escalated | Stop feature work until it passes |
+| **A car owner understands the explainer.** 5 friends or relatives who own a car open it on their own phone, no garage involved | 4 of 5 can say what was wrong, what it costs and whether to drive | Rewrite the explainer before building the owner console |
+
+Passing means "worth building as a working, tested system". It does **not** mean "mechanics want this".
 
 ### Phase 1 — Engine + benchmark v0 (W3–9)
 
@@ -47,7 +58,7 @@ Everyone writes tests for their own code; everyone does at least 2 garage visits
 - Retrieval: chunking, FTS + pgvector, reranker, citation format
 - Simulator: hidden fault → answers tests from `test_outcome_prob`
 - Baselines: TF-IDF + logistic regression on NHTSA components; plain LLM (no KG)
-- Eval suites L1 (NHTSA weak labels) + L2 v0 (100 India cases)
+- Eval suites L1 (NHTSA weak labels) + L2 v0 (100 simulated India cases, incl. cars with no fault code and CNG)
 - Temperature calibration + reliability diagram
 - core-api: evidence/suggestion persistence, audit log, OpenAPI → TS client
 
@@ -64,19 +75,20 @@ Everyone writes tests for their own code; everyone does at least 2 garage visits
 
 **Milestone M2 (W14):** demo day — full flow recorded on video; sandbox live.
 
-### Phase 3 — Garage pilot (W14–20)
+### Phase 3 — Simulated pilot (W14–20)
 
-- Onboard 3 → 5 garages; weekly visits; WhatsApp support group
-- Weekly metrics review (§5); fix top 3 friction points each week
-- Nightly prior update from confirmed fixes
-- Speech test: 50 real garage utterances, Saaras vs Whisper
-- Expand L2 gold set to 200–300 cases with mechanic review
+- 5 simulated garages send jobs through the staging API, with dropped networks, late scanner readings and half-finished jobs
+- Weekly metrics review (§5); fix the top 3 failures each week
+- Nightly prior update runs on a separate simulated dataset, never on the real priors
+- Speech test: 50 complaints read aloud by the team with garage noise added, Saaras vs Whisper, within free tiers
+- Expand the simulated case set to 200–300
 
-**Milestone M3 (W20):** 300 verified sessions.
+**Milestone M3 (W20):** 300 simulated sessions, none lost or duplicated.
 
 ### Phase 4 — Study + publish (W20–24)
 
-- Assisted vs unassisted study: N mechanics × M Virtual Car cases, randomised order, measure accuracy, tests, time
+- Engine vs baselines on the simulated cases: accuracy, tests, time and cost to diagnosis
+- Optional: assisted vs unassisted study with volunteers playing the Virtual Car online. Report them as volunteers, not mechanics
 - Freeze dataset; write dataset card + methodology
 - Public MechBench-IN site; case-study blog post; 2-minute demo video
 - Résumé bullets with real numbers (see §7)
@@ -102,37 +114,41 @@ Track in GitHub Projects; label by `area/*`, `phase/*`, `type/*`.
 
 ## 5. Metrics
 
-| Metric | Target (pilot) |
+Rows marked † depend on how people behave. In the simulated pilot they only check that the number is calculated correctly, so they have no target.
+
+| Metric | Target (simulated pilot) |
 |---|---|
-| Verification rate (sessions ending in confirmed fix) | ≥ 60% |
+| Verification rate (sessions ending in confirmed fix) † | none |
 | Median tests to diagnosis | ≤ 3 |
-| Median time intake → confirmed fix | track, aim −20% vs baseline interview estimate |
-| Estimate approval rate (lines approved / sent) | track; compare with owner's pre-pilot sense |
-| Comeback rate (same vehicle, 30 days) | track |
-| Weekly active mechanics | ≥ 10 of 15 |
-| Top-3 accuracy (L2 gold) | beat plain-LLM baseline |
+| Median time intake → confirmed fix † | none |
+| Estimate approval rate (lines approved / sent) † | none |
+| Comeback rate (same vehicle, 30 days) † | none |
+| Sessions lost or duplicated after going offline | 0 |
+| Top-3 accuracy (simulated L2) | beat plain-LLM baseline |
 | ECE | < 0.10 |
 | Safety escalation recall (red-team set) | 100% |
 
 ## 6. If your team isn't 4
 
 - **3 people:** merge product/field into the mobile/frontend lead; cut Virtual Car to a simpler web demo.
-- **5–6 people:** split frontend (web) from mobile; add a dedicated KG/content person working with mechanics.
+- **5–6 people:** split frontend (web) from mobile; add a dedicated KG/content person.
 
 ## 7. What goes on the résumé (fill with real numbers)
 
-- "Built MechMind, an AI diagnostic copilot for Indian garages, used by N mechanics across N garages for N verified diagnoses."
+Don't claim real garages, mechanics or verified repairs. An interviewer may ask about them.
+
+- "Built MechMind, an AI diagnostic copilot for Indian garages, tested end to end on N simulated garage sessions."
 - "Designed a Bayesian diagnostic engine with information-gain test selection; cut median tests-to-diagnosis from X to Y vs an LLM baseline; ECE Z."
-- "Released MechBench-IN, a mechanic-reviewed benchmark of N Indian vehicle cases (κ = K)."
+- "Released MechBench-IN, an open benchmark of N simulated Indian vehicle cases, with baselines."
 - "Shipped offline-first Expo app, FastAPI multi-tenant API with Razorpay UPI flow, and a WhatsApp-shareable customer estimate page."
 
 ## 8. Risks
 
 | Risk | Likelihood | Mitigation |
 |---|---|---|
-| Mechanics won't log results | High | Wizard-of-Oz first; one-tap UI; mechanic credit; pivot path at W3 |
-| Can't recruit garages | Medium | Start with family/friends' garages; offer free digital estimates as value |
-| Mechanics disagree on gold labels | Medium | System-level labels, adjudication, report κ honestly |
+| **Real mechanics may not want it. Untested, by choice** | High | Say so in every write-up; keep one-tap logging; the interview script stays ready if a mechanic ever volunteers |
+| Simulated results get quoted as real | Medium | `simulated` label on every file and number; CI keeps simulated cases out of the gold set |
+| AI-written cases are easier or less varied than real ones | High | Compare with OBDex's own order; add no-code, CNG and rare-fault cases; publish the limitation |
 | Hinglish STT poor in garage noise | Medium | Icon picker + typing always available; measure early |
 | BLE clones flaky / iOS can't use Classic BT | High | Manual DTC entry is the default; recommend one tested BLE adapter |
 | LLM cost overrun | Low | Cache, small model for extract, budget alerts |

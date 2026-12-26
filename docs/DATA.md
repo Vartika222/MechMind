@@ -12,7 +12,8 @@
 | **Wikibooks / Wikipedia** | General system explanations | Dumps | CC BY-SA | Explanations (attribute, share-alike) |
 | **Team-written test procedures** | How to run each test, expected outcomes, time, cost | Authored + mechanic-reviewed | Ours (pick CC BY 4.0 for release) | `kg.test`, `test_outcome_prob`, retrieval — **this is the moat** |
 | **Mechanic elicitation** | Likelihood adjustments, India-specific causes (E20, CNG retrofit) | Elicitation console | Ours, with consent | `fault_prior_adj`, edges |
-| **Pilot sessions** | Confirmed fixes | Product | Ours, consented, anonymised | Learning loop, L2 gold set growth |
+| **Pilot sessions** | Confirmed fixes | Product | Ours, consented, anonymised | Learning loop, L2 gold set growth. None planned since 2026-12-26 |
+| **Simulated garages and cases** | Invented profiles, interviews, 30 fault cases | `research/simulated/`, `eval/cases/l2-sim/` | Ours | Testing the software and the plan. Never `fault_prior_adj`, never gold |
 | **KIT OBD-II dataset** (CC BY 4.0), **carOBD** (Toyota Etios) | Healthy-driving telemetry | Download | CC BY 4.0 / check repo | Virtual Car realism, demo PIDs — not fault labels |
 
 ## 2. Sources we must NOT use

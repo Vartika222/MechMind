@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0027
+provenance: simulated
+garage: sim-g08
+vehicle: {make: Renault, model: Kwid, year: 2019, fuel: petrol}
+complaint_hi: "petrol ki smell aati hai aur light jali hai"
+complaint_en: "Smell of petrol and the light is on"
+dtcs: [P0455]
+hidden_fault: fuel_cap_seal_worn
+system: emissions
+safety_class: S0
+expect: {decision: escalate}  # S0: no test is suggested (docs/SAFETY.md)
+test_outcomes: {}
+confusable_with: [purge_valve_stuck, evap_hose_leak]
+obdex_cause_id: cap
+reviewers: []
+agreement: pending

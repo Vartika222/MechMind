@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0016
+provenance: simulated
+garage: sim-g05
+vehicle: {make: Kia, model: Seltos, year: 2021, fuel: petrol}
+complaint_hi: "battery light jal rahi hai chalte hue"
+complaint_en: "Battery light comes on while driving"
+dtcs: [P0562]
+hidden_fault: alternator_failed
+system: electrical
+safety_class: S2
+test_outcomes:
+  charging_voltage: {outcome: low}
+  belt_inspect: {outcome: normal}
+confusable_with: [battery_weak, drive_belt_slipping]
+obdex_cause_id: alternator
+reviewers: []
+agreement: pending

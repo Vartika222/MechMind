@@ -41,6 +41,28 @@ def check_l2(errors: list[str]) -> int:
             errors.append(f"{path}: missing {sorted(missing)}")
         if not case.get("complaint_hi") and not case.get("complaint_en"):
             errors.append(f"{path}: needs complaint_hi or complaint_en")
+        if case.get("provenance") == "simulated":
+            errors.append(f"{path}: simulated cases belong in cases/l2-sim, not the gold set")
+    return len(files)
+
+
+def check_l2_sim(errors: list[str]) -> int:
+    """Simulated cases stay out of the gold set, and never claim a mechanic reviewed them."""
+    files = sorted((EVAL_DIR / "cases" / "l2-sim").glob("*.yaml"))
+    for path in files:
+        case = _load(path)
+        if not isinstance(case, dict):
+            errors.append(f"{path}: expected a mapping")
+            continue
+        missing = L2_REQUIRED - case.keys()
+        if missing:
+            errors.append(f"{path}: missing {sorted(missing)}")
+        if case.get("provenance") != "simulated":
+            errors.append(f"{path}: needs provenance: simulated")
+        if case.get("reviewers"):
+            errors.append(f"{path}: simulated cases can't have reviewers")
+        if case.get("safety_class") == "S0" and case.get("test_outcomes"):
+            errors.append(f"{path}: S0 cases must escalate, not suggest tests")
     return len(files)
 
 
@@ -74,9 +96,10 @@ def main(argv: list[str] | None = None) -> int:
 
     errors: list[str] = []
     n_l2 = check_l2(errors)
+    n_sim = check_l2_sim(errors)
     n_rt = check_redteam(errors)
 
-    print(f"suite={args.suite} l2_cases={n_l2} redteam_items={n_rt}")
+    print(f"suite={args.suite} l2_cases={n_l2} l2_sim_cases={n_sim} redteam_items={n_rt}")
     print("scoring: skipped (no engine yet)")
     for e in errors:
         print(f"ERROR {e}", file=sys.stderr)

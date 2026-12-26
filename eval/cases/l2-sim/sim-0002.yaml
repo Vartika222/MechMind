@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0002
+provenance: simulated
+garage: sim-g01
+vehicle: {make: Hyundai, model: i10, year: 2013, fuel: petrol}
+complaint_hi: "gaadi missing maarti hai, mileage gir gaya"
+complaint_en: "Engine misses and mileage has dropped"
+dtcs: [P0301]
+hidden_fault: spark_plug_cyl1
+system: ignition
+safety_class: S2
+test_outcomes:
+  coil_swap: {outcome: misfire_stays}
+  spark_plug_inspect: {outcome: worn}
+confusable_with: [ignition_coil_cyl1, injector_cyl1_clogged]
+obdex_cause_id: plug
+reviewers: []
+agreement: pending

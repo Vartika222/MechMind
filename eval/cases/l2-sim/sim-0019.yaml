@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0019
+provenance: simulated
+garage: sim-g06
+vehicle: {make: Toyota, model: Innova, year: 2015, fuel: diesel}
+complaint_hi: "start hone me time lagta hai subah"
+complaint_en: "Slow to start in the morning"
+dtcs: [P0380]
+hidden_fault: glow_plug_failed
+system: ignition
+safety_class: S2
+test_outcomes:
+  glow_plug_resistance: {outcome: open_circuit}
+  relay_output: {outcome: normal}
+confusable_with: [glow_plug_relay, battery_weak]
+obdex_cause_id: glow_plug
+reviewers: []
+agreement: pending

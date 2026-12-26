@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0023
+provenance: simulated
+garage: sim-g07
+vehicle: {make: Volkswagen, model: Polo, year: 2014, fuel: petrol}
+complaint_hi: "check engine light, silencer se aawaaz badli hai"
+complaint_en: "Check engine light and a changed exhaust note"
+dtcs: [P0420]
+hidden_fault: exhaust_leak_before_sensor
+system: emissions
+safety_class: S2
+test_outcomes:
+  exhaust_smoke_test: {outcome: leak_found}
+  o2_sensor_swing: {outcome: normal}
+confusable_with: [catalyst_worn, o2_sensor_downstream]
+obdex_cause_id: leak
+reviewers: []
+agreement: pending

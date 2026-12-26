@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0024
+provenance: simulated
+garage: sim-g07
+vehicle: {make: Honda, model: Amaze, year: 2016, fuel: petrol}
+complaint_hi: "check light hai, gaadi theek chalti hai"
+complaint_en: "Check light is on but the car drives normally"
+dtcs: [P0420]
+hidden_fault: catalyst_worn
+system: emissions
+safety_class: S2
+test_outcomes:
+  exhaust_smoke_test: {outcome: none}
+  catalyst_temperature: {outcome: low_rise}
+confusable_with: [o2_sensor_downstream, exhaust_leak_before_sensor]
+obdex_cause_id: aged
+reviewers: []
+agreement: pending

@@ -1,0 +1,17 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0006
+provenance: simulated
+garage: sim-g02
+vehicle: {make: Hyundai, model: Aura, year: 2021, fuel: cng}
+complaint_hi: "gas pe start nahi hoti"
+complaint_en: "Will not start on gas"
+dtcs: []
+hidden_fault: cng_solenoid_failed
+system: fuel_air
+safety_class: S2
+test_outcomes:
+  solenoid_direct_power: {outcome: no_click}
+  cylinder_pressure: {outcome: normal}
+confusable_with: [cng_reducer_low_pressure, cng_filter_clogged]
+reviewers: []
+agreement: pending

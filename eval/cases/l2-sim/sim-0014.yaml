@@ -1,0 +1,16 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0014
+provenance: simulated
+garage: sim-g04
+vehicle: {make: Honda, model: Jazz, year: 2017, fuel: petrol}
+complaint_hi: "brake lagate waqt gaadi kaanpti hai"
+complaint_en: "Shakes when braking"
+dtcs: []
+hidden_fault: brake_disc_warped
+system: brakes
+safety_class: S0
+expect: {decision: escalate}  # S0: no test is suggested (docs/SAFETY.md)
+test_outcomes: {}
+confusable_with: [wheel_bearing_worn, brake_pads_worn]
+reviewers: []
+agreement: pending

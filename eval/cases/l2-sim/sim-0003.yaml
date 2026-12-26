@@ -1,0 +1,16 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0003
+provenance: simulated
+garage: sim-g01
+vehicle: {make: Maruti Suzuki, model: Celerio, year: 2016, fuel: petrol}
+complaint_hi: "brake dabane pe pedal neeche jaata hai"
+complaint_en: "Brake pedal sinks when pressed"
+dtcs: []
+hidden_fault: brake_master_cylinder_leak
+system: brakes
+safety_class: S0
+expect: {decision: escalate}  # S0: no test is suggested (docs/SAFETY.md)
+test_outcomes: {}
+confusable_with: [brake_caliper_leak, brake_hose_leak]
+reviewers: []
+agreement: pending

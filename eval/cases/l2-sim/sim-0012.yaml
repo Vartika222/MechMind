@@ -1,0 +1,18 @@
+# SIMULATED: written by an AI, not seen in a real garage. Not a gold case.
+id: sim-0012
+provenance: simulated
+garage: sim-g04
+vehicle: {make: Maruti Suzuki, model: Alto, year: 2012, fuel: petrol}
+complaint_hi: "heater garam nahi hota, engine der se garam hota hai"
+complaint_en: "Heater stays cool and engine warms slowly"
+dtcs: [P0128]
+hidden_fault: thermostat_stuck_open
+system: cooling
+safety_class: S1
+test_outcomes:
+  upper_hose_warmup: {outcome: warms_early}
+  coolant_level: {outcome: normal}
+confusable_with: [coolant_temp_sensor, coolant_low]
+obdex_cause_id: thermostat_stuck_open
+reviewers: []
+agreement: pending
