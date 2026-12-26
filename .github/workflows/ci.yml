@@ -121,7 +121,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
       - run: pnpm i --frozen-lockfile && pnpm expo prebuild --platform ios --no-install
-      - run: pod install
+      - run: brew install tesseract && pod install
         working-directory: apps/mobile/ios
       - run: |
           set -o pipefail
@@ -156,7 +156,7 @@ jobs:
         with: { package_json_file: apps/mobile/package.json }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/mobile/pnpm-lock.yaml }
-      - run: pnpm i --frozen-lockfile
+      - run: pnpm i --frozen-lockfile && brew install tesseract
       - name: Open the app in Expo Go
         run: |
           phone=$(xcrun simctl list devices available | grep -m1 'iPhone' | grep -oE '[0-9A-F-]{36}')
