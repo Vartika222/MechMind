@@ -48,7 +48,7 @@ mechanic → customer flow in a browser sandbox in under 3 minutes.
 
 ## 5. Screens
 
-### Mechanic app (Expo, Android first)
+### Mechanic app (Expo, iPhone first, then Android)
 
 | Screen | Key elements |
 |---|---|
@@ -100,7 +100,7 @@ Offline indicator always visible; queued actions show a small clock icon.
 
 - Tap targets ≥ 56 dp; primary actions bottom-anchored for one-handed use
 - High contrast (sunlight); no information by colour alone
-- Works on 3 GB RAM Android 10+; app size target < 40 MB
+- Works on iOS 17+, and later on 3 GB RAM Android 10+; app size target < 40 MB
 - Audio recorded on-device, uploaded when online; clear consent prompt
 
 ## 8. Out of scope for v1

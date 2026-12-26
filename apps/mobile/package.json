@@ -5,16 +5,18 @@
   "main": "expo-router/entry",
   "packageManager": "pnpm@10.34.10",
   "scripts": {
-    "start": "expo start --dev-client",
+    "start": "expo start --go",
+    "ios": "expo run:ios --device",
     "android": "expo run:android",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "jest"
   },
   "dependencies": {
-    "@react-native-firebase/app": "26.4.2",
-    "@react-native-firebase/auth": "26.4.2",
+    "@react-native-firebase/app": "27.2.0",
+    "@react-native-firebase/auth": "27.2.0",
     "expo": "~58.1.5",
+    "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.23",
     "expo-linking": "~58.0.18",
@@ -22,6 +24,7 @@
     "expo-router": "~58.1.2",
     "expo-secure-store": "~58.0.4",
     "expo-status-bar": "~58.0.6",
+    "firebase": "13.3.0",
     "i18next": "^27.2.16",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -35,6 +38,7 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",

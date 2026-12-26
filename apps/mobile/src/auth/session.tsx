@@ -1,8 +1,8 @@
-import { getAuth, getIdToken, onAuthStateChanged, signOut } from '@react-native-firebase/auth';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 import { ApiClient, type User } from '../api';
 import { loginError, type LoginError } from './errors';
+import { firebase } from './firebase';
 
 type State =
   | { status: 'loading' }
@@ -12,11 +12,7 @@ type State =
 
 type Session = State & { retry: () => void; signOut: () => Promise<void> };
 
-export const api = new ApiClient(async () => {
-  const user = getAuth().currentUser;
-  if (!user) throw new Error('signed out');
-  return getIdToken(user);
-});
+export const api = new ApiClient(firebase.idToken);
 
 const Context = createContext<Session | null>(null);
 
@@ -38,9 +34,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(
     () =>
-      onAuthStateChanged(getAuth(), (user) => {
+      firebase.onChange((signedIn) => {
         api.reset();
-        if (user) {
+        if (signedIn) {
           void load();
         } else {
           latest.current += 1;
@@ -50,9 +46,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [load],
   );
 
-  const leave = useCallback(() => signOut(getAuth()), []);
-
-  return <Context.Provider value={{ ...state, retry: load, signOut: leave }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ ...state, retry: load, signOut: firebase.signOut }}>{children}</Context.Provider>;
 }
 
 export function useSession(): Session {

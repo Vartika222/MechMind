@@ -1,11 +1,29 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const INK = '#14213D';
 
 export function Screen({ children }: { children: ReactNode }) {
-  return <SafeAreaView style={styles.screen}>{children}</SafeAreaView>;
+  // Android makes room for the keyboard by itself. iOS draws it over the buttons.
+  return (
+    <SafeAreaView style={styles.page}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.screen}
+      >
+        {children}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
 }
 
 type ButtonProps = { label: string; onPress: () => void; disabled?: boolean; quiet?: boolean };
@@ -41,7 +59,8 @@ export function Loading() {
 }
 
 export const styles = StyleSheet.create({
-  screen: { flex: 1, padding: 24, gap: 16, justifyContent: 'center', backgroundColor: '#FFFFFF' },
+  page: { flex: 1, backgroundColor: '#FFFFFF' },
+  screen: { flex: 1, padding: 24, gap: 16, justifyContent: 'center' },
   title: { fontSize: 24, fontWeight: '700', color: INK },
   note: { fontSize: 14, lineHeight: 20, color: '#3D4A66' },
   input: {
